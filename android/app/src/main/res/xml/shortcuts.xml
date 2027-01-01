@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="write"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_write_short"
+        android:shortcutLongLabel="@string/shortcut_write_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="app.visper.journal"
+            android:targetClass="app.visper.journal.VisperLauncherActivity"
+            android:data="https://visper.up.railway.app/#write" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="link"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_link_short"
+        android:shortcutLongLabel="@string/shortcut_link_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="app.visper.journal"
+            android:targetClass="app.visper.journal.VisperLauncherActivity"
+            android:data="https://visper.up.railway.app/#link" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="ask"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ask_short"
+        android:shortcutLongLabel="@string/shortcut_ask_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="app.visper.journal"
+            android:targetClass="app.visper.journal.VisperLauncherActivity"
+            android:data="https://visper.up.railway.app/#ask" />
+    </shortcut>
+</shortcuts>

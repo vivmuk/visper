@@ -46,3 +46,14 @@ firestore-debug.log
 
 # Raw Venice art outputs (optimized copies live in public/art/)
 /public/art/_raw/
+
+# Android build artifacts & signing secrets
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/*.keystore
+/android/*.jks
+/android/keystore.properties
+/android/**/*.apk
+

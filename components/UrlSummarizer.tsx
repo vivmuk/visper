@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/lib/auth/AuthContext";
 import { useToast } from "@/lib/toast/ToastContext";
 import { apiFetch, errorMessage, haptic } from "@/lib/client/api";
@@ -17,6 +17,21 @@ export default function UrlSummarizer({ onSaved }: { onSaved?: () => void }) {
   const [isSaving, setIsSaving] = useState(false);
   const [summary, setSummary] = useState<SummarizeUrlResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const sharedUrl = params.get("shared_url")?.trim();
+      if (sharedUrl) {
+        setUrl(sharedUrl);
+        params.delete("shared_url");
+        const nextSearch = params.toString();
+        window.history.replaceState(null, "", `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`);
+      }
+    } catch {
+      // Ignore URL parsing errors
+    }
+  }, []);
 
   const normalized = () => {
     const trimmed = url.trim();
