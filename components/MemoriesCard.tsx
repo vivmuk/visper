@@ -184,6 +184,10 @@ export function MemoriesStrip({
   const [removed, setRemoved] = useState<Set<string>>(new Set());
   const [edited, setEdited] = useState<Map<string, Entry>>(new Map());
 
+  useEffect(() => {
+    setEdited(new Map());
+  }, [memories]);
+
   const applyLocal = (e: Entry) => edited.get(e.id) || e;
 
   const sections = [
