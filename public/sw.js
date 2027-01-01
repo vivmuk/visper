@@ -6,7 +6,7 @@
 // - GET /api/entries: network-first, falling back to the last copy, so the
 //   journal can be read offline. Cleared on sign-out.
 // - Everything else (POST, other APIs): network only.
-const VERSION = "visper-v2";
+const VERSION = "visper-v3";
 const SHELL_CACHE = `${VERSION}-shell`;
 const STATIC_CACHE = `${VERSION}-static`;
 const DATA_CACHE = "visper-data";

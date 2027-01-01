@@ -7,4 +7,13 @@
     <string name="shortcut_link_long">Summarize and save a link</string>
     <string name="shortcut_ask_short">Ask journal</string>
     <string name="shortcut_ask_long">Ask your journal a question</string>
+    <string name="assetStatements" translatable="false">
+        [{
+            \"relation\": [\"delegate_permission/common.handle_all_urls\"],
+            \"target\": {
+                \"namespace\": \"web\",
+                \"site\": \"https://visper.up.railway.app\"
+            }
+        }]
+    </string>
 </resources>
