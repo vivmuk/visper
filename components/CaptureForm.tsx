@@ -48,11 +48,20 @@ export default function CaptureForm({ onSaved }: CaptureFormProps) {
     setPrompt(dailyPrompt());
   }, [user]);
 
-  // Restore the draft (also used by "Write about this" from reflections).
+  // Restore the draft (also used by "Write about this" from reflections) and any text shared from Android.
   useEffect(() => {
     try {
+      const params = new URLSearchParams(window.location.search);
+      const shared = params.get("shared_text")?.trim();
       const draft = localStorage.getItem(DRAFT_KEY);
-      if (draft) setText(draft);
+      if (shared) {
+        setText(draft ? `${draft.trimEnd()}\n\n${shared}` : shared);
+        params.delete("shared_text");
+        const nextSearch = params.toString();
+        window.history.replaceState(null, "", `${window.location.pathname}${nextSearch ? `?${nextSearch}` : ""}${window.location.hash}`);
+      } else if (draft) {
+        setText(draft);
+      }
     } catch {
       // Storage unavailable
     }

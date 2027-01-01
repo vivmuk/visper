@@ -46,3 +46,7 @@ next-env.d.ts
 # Firebase service account (should use env vars in production)
 *-firebase-adminsdk-*.json
 
+# Android project (not needed in web container)
+android
+
+

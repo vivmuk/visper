@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.visper.journal",
+      "sha256_cert_fingerprints": [
+        "28:7A:90:CA:3B:F9:AE:BC:87:38:DD:C4:8C:8B:AC:31:9F:AA:DE:C1:9A:96:BF:F8:CC:E1:8C:8C:40:EA:B0:70"
+      ]
+    }
+  }
+]

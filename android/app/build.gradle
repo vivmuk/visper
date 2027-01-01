@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystoreFile = rootProject.file('visper-release.keystore')
+
+android {
+    namespace 'app.visper.journal'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "app.visper.journal"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+
+        resValue "string", "appName", "Visper"
+        resValue "string", "launchUrl", "https://visper.up.railway.app/"
+        resValue "string", "hostName", "visper.up.railway.app"
+        resValue "string", "providerAuthority", "${applicationId}.fileprovider"
+        resValue "string", "assetStatements", '''[{
+            "relation": ["delegate_permission/common.handle_all_urls"],
+            "target": {
+                "namespace": "web",
+                "site": "https://visper.up.railway.app"
+            }
+        }]'''
+    }
+
+    signingConfigs {
+        release {
+            if (keystoreFile.exists()) {
+                storeFile keystoreFile
+                storePassword System.getenv("VISPER_KEYSTORE_PASSWORD") ?: "visper-journal-key"
+                keyAlias System.getenv("VISPER_KEY_ALIAS") ?: "visper"
+                keyPassword System.getenv("VISPER_KEY_PASSWORD") ?: "visper-journal-key"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (keystoreFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.5.0'
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.core:core:1.13.1'
+}

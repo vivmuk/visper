@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_to_visper">Save to Visper</string>
+    <string name="shortcut_write_short">Write</string>
+    <string name="shortcut_write_long">Write a journal entry</string>
+    <string name="shortcut_link_short">Save link</string>
+    <string name="shortcut_link_long">Summarize and save a link</string>
+    <string name="shortcut_ask_short">Ask journal</string>
+    <string name="shortcut_ask_long">Ask your journal a question</string>
+</resources>
